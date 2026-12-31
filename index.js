@@ -1,20 +1,37 @@
 // Variables
 const container = document.querySelector("#container");
 
+const generateBtn = document.querySelector("#generate");
+
 // Main
-for (let i = 0; i < 16; i++) {
-    const col = document.createElement("div");
-    for (let j = 0; j < 16; j++) {
-        const gridBox = document.createElement("div");
-        gridBox.classList = "grid";
-        col.appendChild(gridBox);
+generateGrid(16, 16);
+
+//Functions
+function generateGrid(x, y) {
+    for (let i = 0; i < x; i++) {
+        const col = document.createElement("div");
+        for (let j = 0; j < y; j++) {
+            const gridBox = document.createElement("div");
+            gridBox.classList = "grid";
+            col.appendChild(gridBox);
+        }
+        container.appendChild(col);
     }
-    container.appendChild(col);
+
+    document.querySelectorAll(".grid").forEach(div => {
+        div.addEventListener("mouseenter", event => {
+            div.style.backgroundColor = "blue";
+        });
+    });
+}
+
+function deleteGrid() {
+    container.replaceChildren();
 }
 
 //Events
-document.querySelectorAll(".grid").forEach(div => {
-    div.addEventListener("mouseenter", event => {
-        div.style.backgroundColor = "blue";
-    });
+generateBtn.addEventListener("click", event => {
+    const length = prompt("Length of new grid: ");
+    deleteGrid();
+    generateGrid(length, length);
 });
