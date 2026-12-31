@@ -3,9 +3,18 @@ const container = document.querySelector("#container");
 
 // Main
 for (let i = 0; i < 16; i++) {
-    const row = document.createElement("div");
+    const col = document.createElement("div");
     for (let j = 0; j < 16; j++) {
-        row.appendChild(document.createElement("div"));
+        const gridBox = document.createElement("div");
+        gridBox.classList = "grid";
+        col.appendChild(gridBox);
     }
-    container.appendChild(row);
+    container.appendChild(col);
 }
+
+//Events
+document.querySelectorAll(".grid").forEach(div => {
+    div.addEventListener("mouseenter", event => {
+        div.style.backgroundColor = "blue";
+    });
+});
