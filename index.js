@@ -10,6 +10,7 @@ generateGrid(16, 16);
 function generateGrid(x, y) {
     for (let i = 0; i < x; i++) {
         const col = document.createElement("div");
+        col.classList = "col";
         for (let j = 0; j < y; j++) {
             const gridBox = document.createElement("div");
             gridBox.classList = "grid";
