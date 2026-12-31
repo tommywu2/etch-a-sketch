@@ -32,7 +32,8 @@ function deleteGrid() {
 
 //Events
 generateBtn.addEventListener("click", event => {
-    const length = prompt("Length of new grid: ");
+    let length = prompt("Length of new grid: ");
+    length = (length > 100) ? 100 : length;
     deleteGrid();
     generateGrid(length, length);
 });
