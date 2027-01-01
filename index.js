@@ -20,8 +20,10 @@ function generateGrid(x, y) {
     }
 
     document.querySelectorAll(".grid").forEach(div => {
+        div.style.opacity = 1;
         div.addEventListener("mouseenter", event => {
             div.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+            if (div.style.opacity > 0) {div.style.opacity -= 0.1;};
         });
     });
 }
