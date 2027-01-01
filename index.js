@@ -21,7 +21,7 @@ function generateGrid(x, y) {
 
     document.querySelectorAll(".grid").forEach(div => {
         div.addEventListener("mouseenter", event => {
-            div.style.backgroundColor = "blue";
+            div.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
         });
     });
 }
